@@ -16,4 +16,12 @@ def ask_llm(prompt):
     })
     return r.json()["message"]["content"]
 
-print(ask_llm("Hello, how are you?"))
+# print(ask_llm("Hello, how are you?"))
+
+chunks = []
+for file in Path("docs").glob("*.md"):
+    chunks+= [p.strip() for p in file.read_text(encoding="utf-8").split("\n\n") if p.strip()]
+    
+chunk_vector = embed_text(chunks)
+print(f"Indexed {len(chunks)} chunks\n") 
+print("First chunk:", chunks[0] if chunks else "No chunks found")
