@@ -30,3 +30,18 @@ def retrieve(question,k=3):
     question_vector = embed_text([question])[0]
     scores = chunk_vector @ question_vector / np.linalg.norm(chunk_vector, axis=1) / np.linalg.norm(question_vector)
     return [(chunks[i], scores[i]) for i in np.argsort(scores)[::-1][:k]]  
+
+while True:
+    question = input("Ask: ")
+    
+    results = retrieve(question)
+    context = "\n\n".join(text for text, score in results)
+    
+    prompt=f"""
+    Answer the question based on the context below. If the question can't be answered using the context, say "I don't know"."
+    
+Context:
+{context}
+
+Question: {question}"""
+    print("\n"+ ask_llm(prompt) + "\n" )
