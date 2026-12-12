@@ -24,4 +24,9 @@ for file in Path("docs").glob("*.md"):
     
 chunk_vector = embed_text(chunks)
 print(f"Indexed {len(chunks)} chunks\n") 
-print("First chunk:", chunks[0] if chunks else "No chunks found")
+# print("First chunk:", chunks[0] if chunks else "No chunks found")
+
+def retrieve(question,k=3):
+    question_vector = embed_text([question])[0]
+    scores = chunk_vector @ question_vector / np.linalg.norm(chunk_vector, axis=1) / np.linalg.norm(question_vector)
+    return [(chunks[i], scores[i]) for i in np.argsort(scores)[::-1][:k]]  
