@@ -32,7 +32,10 @@ def retrieve(question,k=3):
     return [(chunks[i], scores[i]) for i in np.argsort(scores)[::-1][:k]]  
 
 while True:
-    question = input("Ask: ")
+    question = input("type 'exit' or 'quit' to exit\n Ask: ")
+    if question.lower() in ["exit", "quit"]:
+        print("Goodbye! RAG application closed.")
+        break
     
     results = retrieve(question)
     context = "\n\n".join(text for text, score in results)
